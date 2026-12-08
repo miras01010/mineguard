@@ -110,3 +110,14 @@
   hit a deleted collection (chromadb NotFoundError, a race condition).
 - Fix: ship the prebuilt db/ (built locally) and pin the chromadb version so the format matches.
   Also removes slow rebuilds when the app wakes from sleep.
+
+  ## Oct 20: Eval set grown to 38
+- Generated 20 synthetic questions with an LLM (source/page automatic), reviewed by hand:
+  deleted 3 vague ones → 17 kept. Kept in a separate file, reported separately.
+- Synthetic: 15/17, MRR 0.672 (lower than hand-written; the casual phrasing worked).
+- Both synthetic failures (diesel engines, detonator types) are genuine: checked the
+  returned pages, none answer the question. Answer key unchanged.
+- Hybrid re-test on both sets: loses on both (hand-written 0.740→0.694, synthetic 0.672→0.639).
+  Two independent sets agree → embeddings stay default, now with real evidence.
+- Diesel question fails even with keywords: common legal phrases ("Chief Inspector's
+  written permission") outvote the one rare word. Idea: agent-written focused queries.

@@ -69,6 +69,22 @@ def cited_sources(answer, sources):
             lines.append(f"[S{i}] WARNING: this source was never returned by a search")
     return lines
 
+def cited_source_list(answer, sources):
+    ids = sorted({int(n) for n in re.findall(r"\bS(\d+)\b", answer)})
+    items = []
+    for i in ids:
+        if 1 <= i <= len(sources):
+            p = sources[i - 1]
+            items.append({
+                "id": f"S{i}",
+                "document": DOC_NAMES.get(p["source"], p["source"]),
+                "pages": page_label(p),
+                "valid": True,
+            })
+        else:
+            items.append({"id": f"S{i}", "document": None, "pages": None, "valid": False})
+    return items
+
 def run_agent(question):
     sources = []
     messages = [

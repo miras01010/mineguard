@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 import "./App.css";
 
 const API_URL = "http://127.0.0.1:8000";
@@ -49,7 +50,7 @@ function App() {
       </form>
 
       {error && <p>{error}</p>}
-      {answer && <p style={{ whiteSpace: "pre-wrap" }}>{answer}</p>}
+      {answer && <div className="answer"><ReactMarkdown>{answer}</ReactMarkdown></div>}
 
       {sources.length > 0 && (
         <ul>
